@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetic Team • Join the Movement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+        
+        :root {
+            --kinetic-blue: #00f5ff;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #00f5ff, #0088ff, #7b00ff);
+        }
+        
+        .slide {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .captcha-canvas {
+            border: 2px solid #00f5ff;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .member-card {
+            transition: all 0.3s ease;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 25px -5px rgb(0 245 255 / 0.2);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px #00f5ff,
+                        0 0 20px #00f5ff;
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-black/80 backdrop-blur-lg z-50 border-b border-cyan-500/30">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 kinetic-gradient rounded-xl flex items-center justify-center">
+                    <span class="text-2xl font-black">K</span>
+                </div>
+                <h1 class="text-3xl font-bold tracking-tighter neon-text">KINETIC</h1>
+            </div>
+            <div class="flex items-center gap-8 text-sm font-medium">
+                <a href="#presentation" onclick="showSection('presentation')" class="hover:text-cyan-400 transition-colors">Presentation</a>
+                <a href="#signup" onclick="showSection('signup')" class="hover:text-cyan-400 transition-colors">Join Now</a>
+                <a href="#team" onclick="showSection('team')" class="hover:text-cyan-400 transition-colors">Team</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center justify-center kinetic-gradient pt-20">
+        <div class="max-w-5xl mx-auto text-center px-6">
+            <h1 class="text-7xl md:text-8xl font-black tracking-tighter mb-6 neon-text">
+                BECOME<br>KINETIC
+            </h1>
+            <p class="text-2xl text-cyan-100 mb-10 max-w-2xl mx-auto">
+                Join the most elite performance &amp; innovation team on the planet.
+            </p>
+            <div class="flex gap-6 justify-center">
+                <button onclick="showSection('presentation')" 
+                        class="px-10 py-5 bg-white text-black font-semibold text-lg rounded-2xl hover:bg-cyan-300 transition-all active:scale-95">
+                    Start Presentation
+                </button>
+                <button onclick="showSection('signup')" 
+                        class="px-10 py-5 border-2 border-white font-semibold text-lg rounded-2xl hover:bg-white/10 transition-all">
+                    Sign Up Now
+                </button>
+            </div>
+            <div class="mt-16 text-cyan-300 text-sm flex items-center justify-center gap-8">
+                <div>10 SLIDE PRESENTATION</div>
+                <div class="w-px h-6 bg-cyan-400/50"></div>
+                <div>REAL-TIME TEAM ROSTER</div>
+                <div class="w-px h-6 bg-cyan-400/50"></div>
+                <div>SECURE CAPTCHA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESENTATION SECTION -->
+    <section id="presentation" class="py-20 bg-zinc-950 hidden">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-5xl font-bold">Kinetic Team Experience</h2>
+                <div class="flex gap-4">
+                    <button onclick="prevSlide()" class="w-12 h-12 flex items-center justify-center border border-cyan-400/50 rounded-2xl hover:bg-cyan-400/10">
+                        ←
+                    </button>
+                    <button onclick="nextSlide()" class="w-12 h-12 flex items-center justify-center border border-cyan-400/50 rounded-2xl hover:bg-cyan-400/10">
+                        →
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Slide Container -->
+            <div id="slide-container" class="relative h-[520px] bg-zinc-900 rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl">
+                <!-- Slides populated by JS -->
+            </div>
+            
+            <div class="flex justify-between mt-8">
+                <div class="text-cyan-400 font-mono text-sm" id="slide-counter">1 / 10</div>
+                <button onclick="showSection('signup')" 
+                        class="px-8 py-4 bg-cyan-400 text-black font-bold rounded-2xl hover:bg-white transition-colors">
+                    READY TO JOIN? →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGN UP SECTION -->
+    <section id="signup" class="py-20 bg-black hidden">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold mb-4">Join the Kinetic Team</h2>
+                <p class="text-xl text-cyan-300">Fill out the form below to become a member</p>
+            </div>
+            
+            <form id="signup-form" onsubmit="handleSignup(event)" class="bg-zinc-900 rounded-3xl p-10 border border-cyan-500/20">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="block text-sm text-cyan-300 mb-2">Full Name</label>
+                        <input type="text" id="name" required
+                               class="w-full bg-black border border-cyan-500/30 rounded-2xl px-6 py-4 focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="block text-sm text-cyan-300 mb-2">Email</label>
+                        <input type="email" id="email" required
+                               class="w-full bg-black border border-cyan-500/30 rounded-2xl px-6 py-4 focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <label class="block text-sm text-cyan-300 mb-2">Role / Position</label>
+                    <select id="role" required
+                            class="w-full bg-black border border-cyan-500/30 rounded-2xl px-6 py-4 focus:outline-none focus:border-cyan-400">
+                        <option value="">Select your role...</option>
+                        <option value="Performer">Performer</option>
+                        <option value="Engineer">Engineer</option>
+                        <option value="Strategist">Strategist</option>
+                        <option value="Creator">Content Creator</option>
+                        <option value="Athlete">Athlete</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <!-- CAPTCHA -->
+                <div class="mt-10">
+                    <label class="block text-sm text-cyan-300 mb-3">Verify you're human</label>
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <canvas id="captcha-canvas" width="220" height="90" class="captcha-canvas"></canvas>
+                        <div>
+                            <button type="button" onclick="generateCaptcha()" 
+                                    class="text-cyan-400 hover:text-cyan-300 text-sm flex items-center gap-2 mb-3">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                            <input type="text" id="captcha-input" placeholder="Enter code here" required
+                                   class="w-full bg-black border border-cyan-500/30 rounded-2xl px-6 py-4 focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit"
+                        class="w-full mt-10 py-6 bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold text-xl rounded-3xl hover:brightness-110 transition-all active:scale-[0.97]">
+                    JOIN KINETIC TEAM
+                </button>
+                
+                <p class="text-center text-xs text-zinc-500 mt-6">
+                    Your data is stored locally in your browser
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- TEAM ROSTER -->
+    <section id="team" class="py-20 bg-zinc-950 hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-5xl font-bold">Current Kinetic Members</h2>
+                    <p class="text-cyan-300 mt-2">Real people. Real movement.</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-mono font-bold text-cyan-400" id="member-count">1</div>
+                    <div class="text-sm text-zinc-400">MEMBERS</div>
+                </div>
+            </div>
+            
+            <div id="team-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center mb-8">
+                <div class="w-12 h-12 kinetic-gradient rounded-2xl flex items-center justify-center">
+                    <span class="text-4xl font-black">K</span>
+                </div>
+            </div>
+            <p class="text-zinc-400">© 2026 Kinetic Team • Built as a demo</p>
+            <p class="text-xs text-zinc-500 mt-2">Initial member: Liam (Owner)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        let currentSlide = 0;
+        let teamMembers = [];
+        let captchaCode = "";
+        
+        const slides = [
+            {
+                title: "Welcome to Kinetic",
+                content: "We are the future of performance, creativity, and innovation.",
+                emoji: "⚡"
+            },
+            {
+                title: "Our Mission",
+                content: "To push human potential beyond current limits through collaboration and technology.",
+                emoji: "🎯"
+            },
+            {
+                title: "Who We Are",
+                content: "A global collective of athletes, engineers, artists, and visionaries.",
+                emoji: "🌍"
+            },
+            {
+                title: "Why Join?",
+                content: "Access to elite training, cutting-edge tech, global network, and real impact.",
+                emoji: "🚀"
+            },
+            {
+                title: "Our Values",
+                content: "Speed • Precision • Creativity • Respect • Boldness",
+                emoji: "🔥"
+            },
+            {
+                title: "Real Results",
+                content: "We have launched 12 major projects and competed at the highest levels.",
+                emoji: "🏆"
+            },
+            {
+                title: "What You'll Gain",
+                content: "Skills, connections, experiences, and a family that moves together.",
+                emoji: "🤝"
+            },
+            {
+                title: "Requirements",
+                content: "Passion, commitment, and a willingness to grow. No experience required.",
+                emoji: "📋"
+            },
+            {
+                title: "Testimonials",
+                content: `"Kinetic changed my life. Best decision I ever made." — Sarah Chen`,
+                emoji: "💬"
+            },
+            {
+                title: "Ready to Move?",
+                content: "The team is waiting for you. Complete the form and become Kinetic.",
+                emoji: "🏁"
+            }
+        ];
+        
+        // Initialize team with Liam
+        function initTeam() {
+            teamMembers = [
+                {
+                    name: "Liam",
+                    role: "Founder & Owner",
+                    joinDate: "May 2026",
+                    avatar: "👑"
+                }
+            ];
+            saveTeam();
+            renderTeam();
+        }
+        
+        function saveTeam() {
+            localStorage.setItem("kineticTeam", JSON.stringify(teamMembers));
+        }
+        
+        function loadTeam() {
+            const saved = localStorage.getItem("kineticTeam");
+            if (saved) {
+                teamMembers = JSON.parse(saved);
+            } else {
+                initTeam();
+            }
+            renderTeam();
+        }
+        
+        function renderTeam() {
+            const container = document.getElementById("team-grid");
+            container.innerHTML = "";
+            
+            teamMembers.forEach(member => {
+                const card = document.createElement("div");
+                card.className = "member-card bg-zinc-900 border border-cyan-500/20 rounded-3xl p-8";
+                card.innerHTML = `
+                    <div class="text-6xl mb-6">${member.avatar}</div>
+                    <h3 class="text-2xl font-bold">${member.name}</h3>
+                    <p class="text-cyan-400">${member.role}</p>
+                    <p class="text-xs text-zinc-500 mt-6">Joined ${member.joinDate}</p>
+                `;
+                container.appendChild(card);
+            });
+            
+            document.getElementById("member-count").textContent = teamMembers.length;
+        }
+        
+        function generateCaptcha() {
+            const canvas = document.getElementById("captcha-canvas");
+            const ctx = canvas.getContext("2d");
+            
+            // Background
+            ctx.fillStyle = "#111111";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Random lines
+            ctx.strokeStyle = "#00f5ff33";
+            for (let i = 0; i < 8; i++) {
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.stroke();
+            }
+            
+            // Generate code
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            captchaCode = "";
+            for (let i = 0; i < 6; i++) {
+                captchaCode += chars[Math.floor(Math.random() * chars.length)];
+            }
+            
+            // Draw text
+            ctx.fillStyle = "#00f5ff";
+            ctx.font = "bold 42px Inter";
+            ctx.textAlign = "center";
+            ctx.fillText(captchaCode, canvas.width/2, 65);
+            
+            // Noise
+            ctx.fillStyle = "#ffffff11";
+            for (let i = 0; i < 80; i++) {
+                ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+            }
+        }
+        
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const input = document.getElementById("captcha-input").value.trim().toUpperCase();
+            
+            if (input !== captchaCode) {
+                alert("❌ CAPTCHA incorrect. Please try again.");
+                generateCaptcha();
+                document.getElementById("captcha-input").value = "";
+                return;
+            }
+            
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const role = document.getElementById("role").value;
+            
+            if (!name || !email || !role) return;
+            
+            // Add new member
+            teamMembers.push({
+                name: name,
+                role: role,
+                joinDate: "May 2026",
+                avatar: "🔥"
+            });
+            
+            saveTeam();
+            renderTeam();
+            
+            alert(`🎉 Welcome to the Kinetic Team, ${name}!`);
+            
+            // Reset form
+            document.getElementById("signup-form").reset();
+            generateCaptcha();
+            
+            // Show team section
+            showSection('team');
+        }
+        
+        function renderSlides() {
+            const container = document.getElementById("slide-container");
+            container.innerHTML = "";
+            
+            slides.forEach((slide, index) => {
+                const slideEl = document.createElement("div");
+                slideEl.className = `slide absolute inset-0 flex flex-col items-center justify-center text-center p-12 transition-opacity duration-500 ${index === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`;
+                slideEl.id = `slide-${index}`;
+                slideEl.innerHTML = `
+                    <div class="text-8xl mb-10">${slide.emoji}</div>
+                    <h3 class="text-5xl font-bold mb-8 tracking-tighter">${slide.title}</h3>
+                    <p class="max-w-lg text-xl text-zinc-300">${slide.content}</p>
+                    <div class="absolute bottom-8 text-xs font-mono text-cyan-400/60">Slide ${index + 1} of 10</div>
+                `;
+                container.appendChild(slideEl);
+            });
+        }
+        
+        function showSlide(n) {
+            currentSlide = n;
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                slide.style.opacity = index === n ? '1' : '0';
+                slide.style.pointerEvents = index === n ? 'all' : 'none';
+            });
+            document.getElementById("slide-counter").textContent = `${currentSlide + 1} / 10`;
+        }
+        
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= slides.length) next = 0;
+            showSlide(next);
+        }
+        
+        function prevSlide() {
+            let prev = currentSlide - 1;
+            if (prev < 0) prev = slides.length - 1;
+            showSlide(prev);
+        }
+        
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById("presentation").classList.add("hidden");
+            document.getElementById("signup").classList.add("hidden");
+            document.getElementById("team").classList.add("hidden");
+            
+            // Show selected
+            if (section === 'presentation') {
+                document.getElementById("presentation").classList.remove("hidden");
+                if (!document.getElementById("slide-0")) {
+                    renderSlides();
+                    showSlide(0);
+                }
+            } else if (section === 'signup') {
+                document.getElementById("signup").classList.remove("hidden");
+                generateCaptcha();
+            } else if (section === 'team') {
+                document.getElementById("team").classList.remove("hidden");
+            }
+        }
+        
+        // Keyboard support for slides
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById("presentation").classList.contains("hidden")) return;
+            
+            if (e.key === "ArrowRight") nextSlide();
+            if (e.key === "ArrowLeft") prevSlide();
+        });
+        
+        // Initialize everything
+        window.onload = function() {
+            loadTeam();
+            
+            // Show presentation by default after a moment
+            setTimeout(() => {
+                showSection('presentation');
+            }, 800);
+        };
+    </script>
+</body>
+</html>
